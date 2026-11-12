@@ -1,0 +1,1 @@
+{"version":3,"file":"IndexController.d.ts","sourceRoot":"","sources":["../../../lib/controllers/IndexController.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,UAAU,EAAE,MAAM,oCAAoC,CAAC;AAIrE,cAAM,eAAgB,YAAW,UAAU;IAClC,IAAI,SAAQ;IACZ,MAAM,6CAAY;IAEzB,cAEC;IAED,OAAO,CAAC,gBAAgB;IAIxB,OAAO,CAAC,UAAU,CAEjB;CACF;eAEc,eAAe"}
