@@ -1,6 +1,8 @@
 import express from 'express';
 import { config } from './config'
 import Controller from './interfaces/controller.interface'
+import bodyParser from 'body-parser';
+import morgan from 'morgan';
 
 class App {
   public app: express.Application;
@@ -8,6 +10,7 @@ class App {
   constructor(controllers: Controller[]) {
     this.app = express();
     this.initializeControllers(controllers);
+    this.initializeMiddleware();
   }
 
   private initializeControllers(controllers: Controller[]): void {
@@ -20,6 +23,11 @@ class App {
     this.app.listen(config.port, () => {
       console.log(`App listening on the port ${config.port}`);
     });
+  }
+
+  private initializeMiddleware(): void {
+    this.app.use(bodyParser.json());
+    this.app.use(morgan('dev'));
   }
 }
 

@@ -5,6 +5,7 @@ declare class App {
     constructor(controllers: Controller[]);
     private initializeControllers;
     listen(): void;
+    private initializeMiddleware;
 }
 export default App;
 //# sourceMappingURL=app.d.ts.map
