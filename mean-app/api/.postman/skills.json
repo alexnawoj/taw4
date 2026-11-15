@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "origin": "remote",
   "source": "https://raw.githubusercontent.com/postmanlabs/postman-plugin/main/",
-  "fetchedAt": "2026-11-13T12:50:42.580Z",
-  "etag": "W/\"bb5932503765084ecf63f7db5f591efa2970d1ea8ef9e2bdfdc9361275360685\"",
+  "fetchedAt": "2026-11-15T14:34:40.859Z",
+  "etag": "W/\"d5ff1b875299c17f768e6fcc921a680dbbbe479095a3731e6bd2219f277dd2da\"",
   "skills": {
     "api-engineer": {
       "files": {
@@ -48,8 +48,8 @@
     "api-mocking": {
       "files": {
         "SKILL.md": {
-          "source": "9a567c14a964b4122d98f728ada8bce169cdcab8be9e96d2cee905ecfa8e713c",
-          "written": "9a567c14a964b4122d98f728ada8bce169cdcab8be9e96d2cee905ecfa8e713c"
+          "source": "c1180d6db28e6010df78f32ae2ffabd972320944a356830440da35c9b8f75ba2",
+          "written": "c1180d6db28e6010df78f32ae2ffabd972320944a356830440da35c9b8f75ba2"
         }
       }
     },
@@ -112,8 +112,8 @@
     "collection-schema-v3": {
       "files": {
         "SKILL.md": {
-          "source": "0a9c241db87b59d43c9674c920d69b4e9530f61d39ee73ada84d44b48a5f6201",
-          "written": "0a9c241db87b59d43c9674c920d69b4e9530f61d39ee73ada84d44b48a5f6201"
+          "source": "0e4ae2c862c7f525404c35239008ccccea98e19bd07be4ac5939793f8769b540",
+          "written": "0e4ae2c862c7f525404c35239008ccccea98e19bd07be4ac5939793f8769b540"
         },
         "reference/environment.md": {
           "source": "b2a34943987af5345d97cd01acbe1eeed56ce27ab905055291d626c530fbff50",
@@ -124,12 +124,12 @@
           "written": "0d5f8526e88521ae111733eecd1aa55e1dfbad40e6ddf7a263a08220f2ac8919"
         },
         "reference/http.md": {
-          "source": "8079ddfdb443d90bbed094e4d1719f3c5badd9bb5f8219fa5d7d1b4f8fea34c2",
-          "written": "8079ddfdb443d90bbed094e4d1719f3c5badd9bb5f8219fa5d7d1b4f8fea34c2"
+          "source": "d7225d2c6230e54085393c2d26cbc8e61c9552380562f0137f33f72b99ad7f2a",
+          "written": "d7225d2c6230e54085393c2d26cbc8e61c9552380562f0137f33f72b99ad7f2a"
         },
         "reference/other_protocols.md": {
-          "source": "9f9d6e8e3c5a5bdf0efcdbd6b5cca8c55e1fa637e89d42cf9e579276da5a0e9f",
-          "written": "9f9d6e8e3c5a5bdf0efcdbd6b5cca8c55e1fa637e89d42cf9e579276da5a0e9f"
+          "source": "a831ddd5ffd517dd2b29da2fb7f151d4dff7e26e42154537e762b8f2fad948df",
+          "written": "a831ddd5ffd517dd2b29da2fb7f151d4dff7e26e42154537e762b8f2fad948df"
         }
       }
     },

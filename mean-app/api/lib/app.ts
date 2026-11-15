@@ -9,6 +9,7 @@ class App {
 
   constructor(controllers: Controller[]) {
     this.app = express();
+    this.app.use(express.json());
     this.initializeControllers(controllers);
     this.initializeMiddleware();
   }

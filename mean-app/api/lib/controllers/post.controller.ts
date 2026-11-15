@@ -12,92 +12,109 @@ class PostController implements Controller {
     }
 
     private initializeRoutes() {
-        this.router.get(`${this.path}/posts`, this.getAll);
-        this.router.get(`${this.path}/:id`, this.getPost);
-        this.router.get(`${this.path}/post/:num`, this.getNPosts);
+        this.router.get(`${this.path}/posts`, this.getAll); //works
+        this.router.get(`${this.path}/:id`, this.getPost); //works
+        this.router.get(`${this.path}/post/:num`, this.getNPosts); //works
 
-        this.router.post(`${this.path}/post`, this.addData);
+        this.router.post(`${this.path}/post`, this.addData); //works
 
-        this.router.delete(`${this.path}/post/:id`, this.deletePost);
-        this.router.delete(`${this.path}/posts`, this.deleteAll);
+        this.router.delete(`${this.path}/post/:id`, this.deletePost); //works
+        this.router.delete(`${this.path}/posts`, this.deleteAll); //works
     }
 
-    // TODO catching shouldn't return always 400
+
     private getAll = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.status(200).json(testArr);
+            return res.status(200).json(testArr);
         }
-        catch {
-            res.status(400);
-        }
-        
-    }
-
-    private getPost = async (req: Request, res: Response) => {
-        try {
-            const data: number[] = req.body;
-            const id: number = Number(req.params);
-
-            res.status(200).json(data[id]);
-        }
-        catch {
-            res.status(400);
+        catch (error) {
+            console.error('Error in getAll:', error);
+            next(error);
         }
     }
 
-    private getNPosts = async (req: Request, res: Response) => {
+    private getPost = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+
+        const id: number = Number(req.params.id);
+
+        if(isFinite(id) && id < testArr.length && id >= 0) {
+
+            return res.status(200).json(testArr[id]);
+
+        } else throw new Error;
+    }
+    catch (error) {
+        console.error('Error in getPost:', error);
+        return next(error);
+    }
+};
+
+    private getNPosts = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const data: number[] = req.body;
-            const n: number = Number(req.params);
-            const posts = [];
+            const num: number = Number(req.params.num);
 
-            for (let i = 0; i < n; i++) {
-                posts.push(data[i]);
-            }
+            if (isFinite(num) && num < testArr.length && num >= 0) {
+                const posts = [];
 
-            res.status(200).json(posts)
+                for (let i = 0; i < num; i++) {
+                    posts.push(testArr[i]);
+                }
+
+                res.status(200).json(posts)
+                
+            } else throw new Error;
         }
-        catch {
-            res.status(400)
+        catch (error) {
+            console.error('Error in getNPosts:', error);
+            return next(error);
         }
     }
 
     private addData = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const data = req.body;
-            const { elem } = req.params;
 
-            data.push(elem);
+            const elem: unknown = req.body.elem;
 
-            res.status(200).json(data);
+            if(typeof elem === 'number' && Number.isFinite(elem)) {
+
+                testArr.push(elem);
+                return res.status(201).json(testArr);
+
+            } else throw new Error;
         }
-        catch {
-            res.status(400);
+        catch (error) {
+            console.error('Error in addData:', error);
+            return next(error);
         }
         
     }
 
-    private deletePost = async (req: Request, res: Response) => {
+    private deletePost = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const data: number[] = req.body;
-            const id: number = Number(req.params);
+            const id: number = Number(req.params.id);
 
-            res.status(200).json(data[id]);
+            if(typeof id == 'number' && isFinite(id) && id < testArr.length && id >= 0) {
+
+                testArr.splice(id, 1);
+                res.status(200).json(testArr);
+
+            } else throw new Error;
         }
-        catch {
-            res.status(400);
+        catch (error) {
+            console.error('Error in deletePost:', error);
+            return next(error);
         }
     }
 
-    private deleteAll = async (req: Request, res: Response) => {
+    private deleteAll = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            let data = req.body;
-            data = [];
-
-            res.status(200).json(data)
+            testArr = [];
+            res.status(200).json(testArr);
         }
-        catch {
-            res.status(400)
+        catch (error) {
+            console.error('Error in deleteAll:', error);
+            return next(error);
         }
     }
 }

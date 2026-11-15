@@ -11,6 +11,7 @@ class App {
     app;
     constructor(controllers) {
         this.app = (0, express_1.default)();
+        this.app.use(express_1.default.json());
         this.initializeControllers(controllers);
         this.initializeMiddleware();
     }
