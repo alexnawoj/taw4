@@ -1,5 +1,7 @@
 import Controller from '../interfaces/controller.interface';
 import { Request, Response, NextFunction, Router } from 'express';
+import { checkPostCount } from '../middlewares/checkPostCount.middleware';
+import DataService from '../modules/services/data.service';
 
 let testArr = [4,5,6,3,5,3,7,5,13,5,6,4,3,6,3,6];
 
@@ -20,6 +22,8 @@ class PostController implements Controller {
 
         this.router.delete(`${this.path}/post/:id`, this.deletePost); //works
         this.router.delete(`${this.path}/posts`, this.deleteAll); //works
+
+        this.router.post(`${this.path}/:num`, checkPostCount, this.getNPosts);
     }
 
 
@@ -71,41 +75,33 @@ class PostController implements Controller {
         }
     }
 
-    private addData = async (req: Request, res: Response, next: NextFunction) => {
+    private addData = async (request: Request, response: Response, next: NextFunction) => {
+        const {title, text, image} = request.body;
+     
+        const readingData = {
+            title,
+            text,
+            image
+        };
+     
         try {
-
-            const elem: unknown = req.body.elem;
-
-            if(typeof elem === 'number' && Number.isFinite(elem)) {
-
-                testArr.push(elem);
-                return res.status(201).json(testArr);
-
-            } else throw new Error;
+            await DataService.createPost(readingData);
+            response.status(200).json(readingData);
+        } catch (error) {
+            console.log('eeee', error)
+     
+            console.error(`Validation Error: ${error.message}`);
+            response.status(400).json({error: 'Invalid input data.'});
         }
-        catch (error) {
-            console.error('Error in addData:', error);
-            return next(error);
-        }
-        
-    }
+     }
+     
 
-    private deletePost = async (req: Request, res: Response, next: NextFunction) => {
-        try {
-            const id: number = Number(req.params.id);
-
-            if(typeof id == 'number' && isFinite(id) && id < testArr.length && id >= 0) {
-
-                testArr.splice(id, 1);
-                res.status(200).json(testArr);
-
-            } else throw new Error;
-        }
-        catch (error) {
-            console.error('Error in deletePost:', error);
-            return next(error);
-        }
-    }
+     private deletePost = async (request: Request, response: Response, next: NextFunction) => {
+        const { id } = request.params;
+        await DataService.deleteData({_id: id});
+        response.sendStatus(200);
+     };
+     
 
     private deleteAll = async (req: Request, res: Response, next: NextFunction) => {
         try {
