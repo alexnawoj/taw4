@@ -8,6 +8,7 @@ let testArr = [4,5,6,3,5,3,7,5,13,5,6,4,3,6,3,6];
 class PostController implements Controller {
     public path = '/api/post';
     public router = Router();
+    public dataService = DataService;
 
     constructor() {
         this.initializeRoutes();
@@ -36,23 +37,6 @@ class PostController implements Controller {
             next(error);
         }
     }
-
-    private getPost = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-
-        const id: number = Number(req.params.id);
-
-        if(isFinite(id) && id < testArr.length && id >= 0) {
-
-            return res.status(200).json(testArr[id]);
-
-        } else throw new Error;
-    }
-    catch (error) {
-        console.error('Error in getPost:', error);
-        return next(error);
-    }
-};
 
     private getNPosts = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -85,7 +69,7 @@ class PostController implements Controller {
         };
      
         try {
-            await DataService.createPost(readingData);
+            await this.dataService.createPost(readingData);
             response.status(200).json(readingData);
         } catch (error) {
             console.log('eeee', error)
@@ -95,13 +79,17 @@ class PostController implements Controller {
         }
      }
      
-
+     private getPost = async (request: Request, response: Response, next: NextFunction) => {
+        const { id } = request.params;
+        const allData = await this.dataService.query({_id: id});
+        response.status(200).json(allData);
+     }
+     
      private deletePost = async (request: Request, response: Response, next: NextFunction) => {
         const { id } = request.params;
-        await DataService.deleteData({_id: id});
+        await this.dataService.deleteData({_id: id});
         response.sendStatus(200);
-     };
-     
+     };     
 
     private deleteAll = async (req: Request, res: Response, next: NextFunction) => {
         try {

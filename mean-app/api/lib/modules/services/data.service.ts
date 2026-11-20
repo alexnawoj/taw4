@@ -1,8 +1,8 @@
-import {IPost, Query} from "../models/data.model";
+import {IData, Query} from "../models/data.model";
 import PostModel from '../schemas/data.schema';
 
 class DataService {
-   public async createPost(postParams: IPost) {
+   public async createPost(postParams: IData) {
        try {
            const dataModel = new PostModel(postParams);
            await dataModel.save();
@@ -28,6 +28,22 @@ class DataService {
             console.error('Wystąpił błąd podczas usuwania danych:', error);
             throw new Error('Wystąpił błąd podczas usuwania danych');
         }
+    }
+
+    public async getById() {
+        try {
+            const result = await PostModel
+        } catch (error) {
+            console.log('Post nie istnieje.')
+        }
+    }
+
+    public async deleteById() {
+
+    }
+
+    public async deleteAll() {
+
     }
 }
 
