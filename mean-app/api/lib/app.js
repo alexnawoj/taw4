@@ -7,6 +7,7 @@ const express_1 = __importDefault(require("express"));
 const config_1 = require("./config");
 const body_parser_1 = __importDefault(require("body-parser"));
 const morgan_1 = __importDefault(require("morgan"));
+const mongoose_1 = __importDefault(require("mongoose"));
 class App {
     app;
     constructor(controllers) {
@@ -14,6 +15,7 @@ class App {
         this.app.use(express_1.default.json());
         this.initializeControllers(controllers);
         this.initializeMiddleware();
+        this.connectToDatabase();
     }
     initializeControllers(controllers) {
         controllers.forEach((controller) => {
@@ -28,6 +30,31 @@ class App {
     initializeMiddleware() {
         this.app.use(body_parser_1.default.json());
         this.app.use((0, morgan_1.default)('dev'));
+    }
+    async connectToDatabase() {
+        try {
+            await mongoose_1.default.connect(config_1.config.databaseUrl);
+            console.log('Connection with database established');
+        }
+        catch (error) {
+            console.error('Error connecting to MongoDB', error);
+        }
+        mongoose_1.default.connection.on('error', (error) => {
+            console.error('MongoDb connection error', error);
+        });
+        mongoose_1.default.connection.on('disconnected', () => {
+            console.log('MongoDB disconnected');
+        });
+        process.on('SIGINT', async () => {
+            await mongoose_1.default.connection.close();
+            console.log('MongoDB connection closed due to app termination');
+            process.exit(0);
+        });
+        process.on('SIGTERM', async () => {
+            await mongoose_1.default.connection.close();
+            console.log('MongoDB connection closed due to app termination');
+            process.exit(0);
+        });
     }
 }
 exports.default = App;

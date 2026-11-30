@@ -12,7 +12,7 @@ class PostController {
         this.router.get(`${this.path}/posts`, this.getAll); //works
         this.router.get(`${this.path}/:id`, this.getPost); //works
         this.router.get(`${this.path}/post/:num`, this.getNPosts); //works
-        this.router.post(`${this.path}/post`, this.addData);
+        this.router.post(`${this.path}/post`, this.addData); //works
         this.router.delete(`${this.path}/post/:id`, this.deletePost); //works
         this.router.delete(`${this.path}/posts`, this.deleteAll); //works
     }
