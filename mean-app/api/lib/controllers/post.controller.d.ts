@@ -1,7 +1,9 @@
 import Controller from '../interfaces/controller.interface';
+import DataService from '../modules/services/data.service';
 declare class PostController implements Controller {
     path: string;
     router: import("express-serve-static-core").Router;
+    dataService: DataService;
     constructor();
     private initializeRoutes;
     private getAll;

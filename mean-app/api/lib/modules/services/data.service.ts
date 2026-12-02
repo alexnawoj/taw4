@@ -1,4 +1,4 @@
-import {IData, Query} from "../models/data.model";
+import { IData, Query } from "../models/data.model";
 import PostModel from '../schemas/data.schema';
 
 class DataService {
@@ -14,11 +14,11 @@ class DataService {
 
    public async query(query: Query<number | string | boolean>) {
        try {
-        const result = await PostModel.find(query, { __v: 0, _id: 0 });
+        const result = await PostModel.find(query, { __v: 0 });
         return result;
     } catch (error) {
         throw new Error(`Query failed: ${error}`);
-    }
+      }
     }
 
     public async deleteData(query: Query<number | string | boolean>) {
@@ -38,12 +38,12 @@ class DataService {
         }
     }
 
-    public async deleteById() {
-
-    }
-
-    public async deleteAll() {
-
+    public async getNPosts(num: number) {
+        try {
+            return await PostModel.find({}, { __v: 0 }).limit(num);
+        } catch (error) {
+            throw new Error(`Query failed: ${error}`);
+        }
     }
 }
 

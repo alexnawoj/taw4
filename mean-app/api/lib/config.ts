@@ -1,8 +1,26 @@
+import 'dotenv/config'
+import { MongoClient } from 'mongodb';
+
 export const config = {
-  port: process.env.PORT || 3100,
+  port: process.env.PORT,
   supportedPostCount: 15,
-  databaseUrl: process.env.MONGODB_URI || 'mongodb+srv://<anawoj080221_db_user>:<dqlSeQJUet9NfR3d>@cluster0.citlwn8.mongodb.net/'
+  databaseUrl: process.env.MONGODB_URI || 'not established',
 };
 
-// mongo to jeden watek, ale mozna robic procesy i one nasluchuja rozne rzeczy
-// procesy zombie?
+const client = new MongoClient(process.env.MONGODB_URI || "not established");
+export async function connectToMongoDB() {
+  try {
+    await client.connect();
+    console.log("You successfully connected to MongoDB!");
+    return client;
+  } catch (err) {
+    console.dir(err);
+  }
+}
+// Call this only when your application terminates
+export async function disconnectFromMongoDB() {
+  await client.close();
+}
+
+connectToMongoDB();
+

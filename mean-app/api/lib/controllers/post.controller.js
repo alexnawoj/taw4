@@ -1,100 +1,93 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
+const checkPostCount_middleware_1 = require("../middlewares/checkPostCount.middleware");
+const data_service_1 = __importDefault(require("../modules/services/data.service"));
 let testArr = [4, 5, 6, 3, 5, 3, 7, 5, 13, 5, 6, 4, 3, 6, 3, 6];
 class PostController {
     path = '/api/post';
     router = (0, express_1.Router)();
+    dataService = new data_service_1.default();
     constructor() {
         this.initializeRoutes();
     }
     initializeRoutes() {
         this.router.get(`${this.path}/posts`, this.getAll); //works
-        this.router.get(`${this.path}/:id`, this.getPost); //works
-        this.router.get(`${this.path}/post/:num`, this.getNPosts); //works
-        this.router.post(`${this.path}/post`, this.addData);
-        this.router.delete(`${this.path}/post/:id`, this.deletePost); //works
+        this.router.get(`${this.path}/:id`, checkPostCount_middleware_1.checkPostCount, this.getPost); //works
+        this.router.get(`${this.path}/post/:num`, checkPostCount_middleware_1.checkPostCount, this.getNPosts); //works
+        this.router.post(`${this.path}/post`, this.addData); //works
+        this.router.delete(`${this.path}/post/:id`, checkPostCount_middleware_1.checkPostCount, this.deletePost); //works
         this.router.delete(`${this.path}/posts`, this.deleteAll); //works
     }
     getAll = async (req, res, next) => {
         try {
-            return res.status(200).json(testArr);
+            const allData = await this.dataService.query({});
+            res.status(200).json(allData);
         }
         catch (error) {
-            console.error('Error in getAll:', error);
             next(error);
         }
     };
     getPost = async (req, res, next) => {
-        try {
-            const id = Number(req.params.id);
-            if (isFinite(id) && id < testArr.length && id >= 0) {
-                return res.status(200).json(testArr[id]);
-            }
-            else
-                throw new Error;
+        const { id } = req.params;
+        if (typeof id === 'string' && id !== '') {
+            const allData = await this.dataService.query({ _id: id });
+            res.status(200).json(allData);
         }
-        catch (error) {
-            console.error('Error in getPost:', error);
-            return next(error);
-        }
+        else
+            res.status(400);
     };
     getNPosts = async (req, res, next) => {
         try {
             const num = Number(req.params.num);
-            if (isFinite(num) && num < testArr.length && num >= 0) {
-                const posts = [];
-                for (let i = 0; i < num; i++) {
-                    posts.push(testArr[i]);
-                }
-                res.status(200).json(posts);
+            if (!Number.isInteger(num) || num < 1 || num > 14) {
+                return res.status(400).json({
+                    error: 'Invalid number of posts'
+                });
             }
-            else
-                throw new Error;
+            const posts = await this.dataService.getNPosts(num);
+            return res.status(200).json(posts);
         }
         catch (error) {
-            console.error('Error in getNPosts:', error);
-            return next(error);
+            next(error);
         }
     };
     addData = async (req, res, next) => {
+        const { title, text, image } = req.body;
+        const readingData = {
+            title,
+            text,
+            image
+        };
         try {
-            const elem = req.body.elem;
-            if (typeof elem === 'number' && Number.isFinite(elem)) {
-                testArr.push(elem);
-                return res.status(201).json(testArr);
-            }
-            else
-                throw new Error;
+            await this.dataService.createPost(readingData);
+            res.status(200).json(readingData);
         }
         catch (error) {
-            console.error('Error in addData:', error);
-            return next(error);
+            console.log('eee', console.error);
+            console.error(`Validation Error: ${error.message}`);
+            res.status(400).json({ error: 'Invalid input data.' });
         }
     };
     deletePost = async (req, res, next) => {
-        try {
-            const id = Number(req.params.id);
-            if (typeof id == 'number' && isFinite(id) && id < testArr.length && id >= 0) {
-                testArr.splice(id, 1);
-                res.status(200).json(testArr);
-            }
-            else
-                throw new Error;
+        const { id } = req.params;
+        if (typeof id === 'string') {
+            await this.dataService.deleteData({ _id: id });
+            res.sendStatus(200);
         }
-        catch (error) {
-            console.error('Error in deletePost:', error);
-            return next(error);
-        }
+        else
+            res.sendStatus(400);
     };
     deleteAll = async (req, res, next) => {
         try {
-            testArr = [];
-            res.status(200).json(testArr);
+            await this.dataService.deleteData({});
+            res.sendStatus(200);
         }
         catch (error) {
-            console.error('Error in deleteAll:', error);
-            return next(error);
+            next(error);
         }
     };
 }

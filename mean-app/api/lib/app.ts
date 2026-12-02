@@ -3,6 +3,7 @@ import { config } from './config'
 import Controller from './interfaces/controller.interface'
 import bodyParser from 'body-parser';
 import morgan from 'morgan';
+import { logRequest } from './middlewares/logger.middleware';
 import mongoose from 'mongoose';
 
 class App {
@@ -11,8 +12,8 @@ class App {
   constructor(controllers: Controller[]) {
     this.app = express();
     this.app.use(express.json());
-    this.initializeControllers(controllers);
     this.initializeMiddleware();
+    this.initializeControllers(controllers);
     this.connectToDatabase();
   }
 
@@ -30,7 +31,8 @@ class App {
 
   private initializeMiddleware(): void {
     this.app.use(bodyParser.json());
-    this.app.use(morgan('dev'));
+    this.app.use(logRequest);
+    // this.app.use(morgan('dev'));
   }
 
   private async connectToDatabase(): Promise<void> {

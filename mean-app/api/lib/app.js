@@ -6,14 +6,16 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const config_1 = require("./config");
 const body_parser_1 = __importDefault(require("body-parser"));
-const morgan_1 = __importDefault(require("morgan"));
+const logger_middleware_1 = require("./middlewares/logger.middleware");
+const mongoose_1 = __importDefault(require("mongoose"));
 class App {
     app;
     constructor(controllers) {
         this.app = (0, express_1.default)();
         this.app.use(express_1.default.json());
-        this.initializeControllers(controllers);
         this.initializeMiddleware();
+        this.initializeControllers(controllers);
+        this.connectToDatabase();
     }
     initializeControllers(controllers) {
         controllers.forEach((controller) => {
@@ -27,7 +29,33 @@ class App {
     }
     initializeMiddleware() {
         this.app.use(body_parser_1.default.json());
-        this.app.use((0, morgan_1.default)('dev'));
+        this.app.use(logger_middleware_1.logRequest);
+        // this.app.use(morgan('dev'));
+    }
+    async connectToDatabase() {
+        try {
+            await mongoose_1.default.connect(config_1.config.databaseUrl);
+            console.log('Connection with database established');
+        }
+        catch (error) {
+            console.error('Error connecting to MongoDB', error);
+        }
+        mongoose_1.default.connection.on('error', (error) => {
+            console.error('MongoDb connection error', error);
+        });
+        mongoose_1.default.connection.on('disconnected', () => {
+            console.log('MongoDB disconnected');
+        });
+        process.on('SIGINT', async () => {
+            await mongoose_1.default.connection.close();
+            console.log('MongoDB connection closed due to app termination');
+            process.exit(0);
+        });
+        process.on('SIGTERM', async () => {
+            await mongoose_1.default.connection.close();
+            console.log('MongoDB connection closed due to app termination');
+            process.exit(0);
+        });
     }
 }
 exports.default = App;

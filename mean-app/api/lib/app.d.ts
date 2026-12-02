@@ -6,6 +6,7 @@ declare class App {
     private initializeControllers;
     listen(): void;
     private initializeMiddleware;
+    private connectToDatabase;
 }
 export default App;
 //# sourceMappingURL=app.d.ts.map
