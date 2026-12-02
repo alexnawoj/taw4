@@ -6,8 +6,9 @@ declare class DataService {
     })[]>;
     deleteData(query: Query<number | string | boolean>): Promise<void>;
     getById(): Promise<void>;
-    deleteById(): Promise<void>;
-    deleteAll(): Promise<void>;
+    getNPosts(num: number): Promise<(import("mongoose").Document<unknown, {}, IData> & IData & {
+        _id: import("mongoose").Types.ObjectId;
+    })[]>;
 }
 export default DataService;
 //# sourceMappingURL=data.service.d.ts.map

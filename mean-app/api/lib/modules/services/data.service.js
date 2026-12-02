@@ -17,7 +17,7 @@ class DataService {
     }
     async query(query) {
         try {
-            const result = await data_schema_1.default.find(query, { __v: 0, _id: 0 });
+            const result = await data_schema_1.default.find(query, { __v: 0 });
             return result;
         }
         catch (error) {
@@ -41,9 +41,13 @@ class DataService {
             console.log('Post nie istnieje.');
         }
     }
-    async deleteById() {
-    }
-    async deleteAll() {
+    async getNPosts(num) {
+        try {
+            return await data_schema_1.default.find({}, { __v: 0 }).limit(num);
+        }
+        catch (error) {
+            throw new Error(`Query failed: ${error}`);
+        }
     }
 }
 exports.default = DataService;
