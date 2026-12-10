@@ -1,0 +1,21 @@
+<div class='container'>
+  <div class='item-container'>
+    @for (item of items; track item.id) {
+      <app-blog-item-image style="width: 18rem; margin: 10px" [image]='item.image' (click)="zoomIn(item.image)"></app-blog-item-image>
+    }
+  </div>
+
+  @if (selectedImage) {
+  <div class="image-overlay" (click)="zoomOut()">
+    <img
+      [src]="selectedImage"
+      class="zoomed-image"
+      alt="Enlarged photo"
+      (click)="$event.stopPropagation()">
+
+    <button class="close-button" (click)="zoomOut()">
+      &times;
+    </button>
+  </div>
+}
+</div>

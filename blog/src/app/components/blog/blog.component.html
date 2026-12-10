@@ -1,0 +1,7 @@
+<div class='container'>
+  <div class='item-container'>
+    @for (item of items; track item.id) {
+      <app-blog-item [image]='item.image' [text]='item.text' [postId]='item.id'></app-blog-item>
+    }
+  </div>
+</div>

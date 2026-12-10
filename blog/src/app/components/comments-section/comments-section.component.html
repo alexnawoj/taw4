@@ -1,0 +1,14 @@
+<div class="container my-3">
+  <div class="row d-flex justify-content-center">
+    <div class="col-md-12 col-lg-10">
+
+          @for (comment of comments; track comment.id) {
+              @if (comment.postId === postId) {
+                <div class="card text-body">
+                  <app-comment [date]='comment.date' [author]='comment.author' [content]='comment.content'></app-comment>
+                </div>
+              }
+          }
+    </div>
+  </div>
+</div>
