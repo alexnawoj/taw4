@@ -1,1 +1,5 @@
-<h5 class="card-title">{{text | summary: 35}}</h5>
+<h5 class="card-title">
+    <a [routerLink]="['blog/detail', id]">
+        {{text | summary: 35}}
+    </a>
+</h5>

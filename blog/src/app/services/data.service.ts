@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 export type Post = {
@@ -75,11 +76,13 @@ let posts: Post[] = [
 })
 export class DataService {
 
-  constructor() {
+  private url = 'http://localhost:3000';
+
+  constructor(private http: HttpClient) {
   }
 
   public getAll() {
-    return posts;
+    return this.http.get(this.url + '/api/posts');
   }
 
   public addPost(post: Post): boolean {
